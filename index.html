@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contenido Premium · Acceso Exclusivo</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0b0e14;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem 1rem;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(120, 80, 200, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(200, 80, 150, 0.10) 0%, transparent 60%),
+                linear-gradient(145deg, #0b0e14 0%, #131a24 100%);
+        }
+
+        .card {
+            width: 100%;
+            max-width: 460px;
+            min-width: 300px;
+            background: rgba(20, 26, 36, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 28px;
+            padding: 1.8rem 1.6rem;
+            box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin: auto;
+        }
+
+        /* BADGE */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(180, 120, 255, 0.12);
+            color: #d4c0ff;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            padding: 0.35rem 0.85rem;
+            border-radius: 100px;
+            border: 1px solid rgba(180, 120, 255, 0.2);
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+            white-space: nowrap;
+        }
+
+        /* TÍTULO Y TEXTOS */
+        h1 {
+            font-size: 1.85rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #f0edf5;
+            margin-bottom: 0.4rem;
+            writing-mode: horizontal-tb !important;
+        }
+
+        h1 span {
+            background: linear-gradient(135deg, #b388ff, #e2beff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subhead {
+            font-size: 0.82rem;
+            color: #a2b3cd;
+            font-weight: 400;
+            margin-bottom: 1.2rem;
+            border-left: 3px solid #7a5fd0;
+            padding: 0.4rem 0.8rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 0 10px 10px 0;
+            line-height: 1.4;
+        }
+
+        .subhead i {
+            color: #b388ff;
+            margin-right: 0.3rem;
+        }
+
+        /* PREVIEW BOX */
+        .preview-box {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 18px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .preview-box .label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #9ab0d0;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .preview-box .label i {
+            color: #b388ff;
+            margin-right: 0.4rem;
+        }
+
+        .content-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.8rem;
+            width: 100%;
+            flex-direction: row !important;
+        }
+
+        .content-row .icon-wrap {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            background: rgba(180, 120, 255, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: #c8b0ff;
+            border: 1px solid rgba(180, 120, 255, 0.15);
+            flex-shrink: 0;
+        }
+
+        .content-row .info {
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: #f0edf5;
+            flex: 1;
+            line-height: 1.3;
+        }
+
+        .content-row .info small {
+            font-weight: 400;
+            font-size: 0.72rem;
+            color: #889bb6;
+            display: block;
+            margin-top: 0.15rem;
+        }
+
+        .content-row .price-tag {
+            background: linear-gradient(145deg, #2a1f3f, #1e162e);
+            color: #e2d5ff;
+            padding: 0.4rem 0.8rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: 1px solid rgba(180, 120, 255, 0.2);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        /* CARACTERÍSTICAS */
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin: 1rem 0 1.2rem;
+        }
+
+        .features span {
+            font-size: 0.76rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: #c9d4e5;
+            white-space: nowrap;
+        }
+
+        .features i {
+            color: #b388ff;
+            font-size: 0.75rem;
+        }
+
+        /* BOTÓN DE PAYPAL WRAPPER */
+        .paypal-wrapper {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 0.8rem;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 1rem;
+            width: 100%;
+        }
+
+        #paypal-container-H96XXJJLE25RE {
+            width: 100% !important;
+            min-height: 50px;
+        }
+
+        /* FOOTER CON TARJETAS */
+        .footer-note {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.6rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            flex-wrap: wrap;
+        }
+
+        .footer-note .secure {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.7rem;
+            color: #bccae0;
+        }
+
+        .footer-note .secure i {
+            color: #7ecf9a;
+            font-size: 0.75rem;
+        }
+
+        .footer-note .right-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-note .card-logos {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 0.25rem 0.6rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .footer-note .card-logos i {
+            font-size: 0.85rem;
+            color: #b7c8e0;
+            opacity: 0.8;
+        }
+
+        .footer-note .card-logos span {
+            font-size: 0.6rem;
+            font-weight: 600;
+            color: #8fa0ba;
+        }
+
+        @media (max-width: 420px) {
+            .card {
+                padding: 1.2rem 1rem;
+            }
+            .features {
+                grid-template-columns: 1fr;
+            }
+            .footer-note {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <!-- BADGE -->
+        <div class="badge">
+            <i class="fas fa-circle"></i> Acceso privado
+        </div>
+
+        <!-- TÍTULO -->
+        <h1>Private <span>Content</span></h1>
+        <div class="subhead">
+            <i class="fas fa-chevron-right"></i> Obtén acceso inmediato a todo el contenido privado
+        </div>
+
+        <!-- PREVIEW BOX -->
+        <div class="preview-box">
+            <div class="label">
+                <i class="fas fa-lock"></i> Paquete completo
+            </div>
+            <div class="content-row">
+                <div class="icon-wrap">
+                    <i class="fas fa-video"></i>
+                </div>
+                <div class="info">
+                    15 archivos exclusivos
+                    <small>Acceso digital inmediato</small>
+                </div>
+                <div class="price-tag">$34.99 USD</div>
+            </div>
+        </div>
+
+        <!-- FEATURES -->
+        <div class="features">
+            <span><i class="fas fa-check-circle"></i> Envío inmediato</span>
+            <span><i class="fas fa-check-circle"></i> Sin suscripción</span>
+            <span><i class="fas fa-check-circle"></i> Contenido privado</span>
+            <span><i class="fas fa-check-circle"></i> Soporte 24/7</span>
+        </div>
+
+        <!-- BOTÓN PAYPAL -->
+        <div class="paypal-wrapper">
+            <div id="paypal-container-H96XXJJLE25RE"></div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer-note">
+            <div class="secure">
+                <i class="fas fa-lock"></i> Pago seguro con PayPal
+            </div>
+            <div class="right-group">
+                <div class="card-logos">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <span>+more</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SDK PAYPAL -->
+    <script src="https://www.paypal.com/sdk/js?client-id=BAAlBGapfnL18eb14Fze8x2W9du9UxyJwU8W70CwOwO9sVKCISI4KZK7bFcOMgtuZXtNuMSZf0_p98dgsU&components=hosted-buttons&disable-funding=venmo&currency=USD"></script>
+
+    <script>
+        (function() {
+            function renderPayPal() {
+                if (typeof paypal !== 'undefined' && paypal.HostedButtons) {
+                    paypal.HostedButtons({
+                        hostedButtonId: "H96XXJJLE25RE"
+                    }).render("#paypal-container-H96XXJJLE25RE");
+                } else {
+                    setTimeout(renderPayPal, 300);
+                }
+            }
+            
+            if (document.readyState === 'complete' || document.readyState === 'interactive') {
+                renderPayPal();
+            } else {
+                document.addEventListener('DOMContentLoaded', renderPayPal);
+            }
+        })();
+    </script>
+
+</body>
+</html>
